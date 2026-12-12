@@ -2,14 +2,10 @@ package Repository;
 
 import Cards.ColloredSpecial.*;
 import Cards.InterfacesGroundclass.Card;
-import Cards.NormalAndCurses.BlackCard;
-import Cards.NormalAndCurses.FuckYou;
-import Cards.NormalAndCurses.RegularCard;
+import Cards.NormalAndCurses.*;
 import Cards.Wishcards.*;
 import Enums.Color;
-import Events.*;
-import Events.Basegame.*;
-
+import Events.Event;
 
 import java.util.*;
 
@@ -43,7 +39,7 @@ public class CardDatabase {
 
     public static List<Event> getAllEvents() {
         List<Event> allEvents = new ArrayList<>();
-        allEvents.add(new SurpriseParty());
+/*        allEvents.add(new SurpriseParty());
         allEvents.add(new Charity());
         allEvents.add(new RobinHood());
         allEvents.add(new Expansion());
@@ -62,7 +58,7 @@ public class CardDatabase {
 
         allEvents.add(new TimeBomb());
         allEvents.add(new FinishLine());
-        allEvents.add(new DoomsDay());
+        allEvents.add(new DoomsDay());*/
         return allEvents;
     }
 
@@ -82,6 +78,7 @@ public class CardDatabase {
         shuffledEvents.add(allEvents.getFirst());
         return shuffledEvents;
     }
+/*//TODO pointbased
 
     public static List<Event> getShuffledEventsNoPoints() {
         List<Event> shuffledEvents = getShuffledEvents();
@@ -96,6 +93,7 @@ public class CardDatabase {
         }
         return shuffledEvents;
     }
+*/
 
     public static List<Card> createRegularCards() {
         List<Card> regularCards = new ArrayList<>(100);
@@ -132,9 +130,9 @@ public class CardDatabase {
 
     public static List<Card> createColorefullSpecialCards() {
         List<Card> coloredSpecialCards = new ArrayList<>(10);
-        for (int r = 0; r < ratio("Equality"); r++) {
+/*        for (int r = 0; r < ratio("Equality"); r++) {
             coloredSpecialCards.add(new Equality());
-        }
+        }*/
         for (int r = 0; r < ratio("Counterattack"); r++) {
             coloredSpecialCards.add(new Counterattack());
         }
@@ -153,9 +151,9 @@ public class CardDatabase {
             for (int i = 0; i< ratio("Exchange"); i++) {
                 coloredSpecialCards.add(new Exchange(color));
             }
-            for (int i = 0; i< ratio("SecondChance"); i++) {
+/*            for (int i = 0; i< ratio("SecondChance"); i++) {
                 coloredSpecialCards.add(new SecondChance(color));
-            }
+            }*/
             for (int i = 0; i< ratio("Skip"); i++) {
                 coloredSpecialCards.add(new Skip(color));
             }
@@ -168,9 +166,9 @@ public class CardDatabase {
 
     public static List<Card> createCurses() {
         List<Card> curses = new ArrayList<>(1);
-        for (int r = 0; r < ratio("FuckYou"); r++) {
+/*        for (int r = 0; r < ratio("FuckYou"); r++) {
             curses.add(new FuckYou());
-        }
+        }*/
         return curses;
     }
 }

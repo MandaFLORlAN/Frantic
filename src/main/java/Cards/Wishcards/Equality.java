@@ -1,3 +1,4 @@
+/*
 package Cards.Wishcards;
 
 import Cards.InterfacesGroundclass.BasicWishcard;
@@ -24,3 +25,4 @@ public class Equality extends BasicWishcard {
     }
 
 }
+*/

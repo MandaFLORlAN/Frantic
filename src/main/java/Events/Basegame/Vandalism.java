@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Cards.InterfacesGroundclass.Card;
@@ -26,3 +27,4 @@ public class Vandalism extends BaseEvent {
         }
     }
 }
+*/

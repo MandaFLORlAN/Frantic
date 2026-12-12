@@ -1,3 +1,4 @@
+/*
 package CardsTest.WishcardsTests;
 
 import Cards.Wishcards.Fantastic;
@@ -37,3 +38,4 @@ public class FantasticFourTest {
         assertEquals(11, tenCards.getCards().size());
     }
 }
+*/

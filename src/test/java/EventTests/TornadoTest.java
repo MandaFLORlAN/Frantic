@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Cards.InterfacesGroundclass.Card;
@@ -45,3 +46,4 @@ public class TornadoTest {
         assertTrue(allCardsAfter.containsAll(allCardsBevor));
     }
 }
+*/

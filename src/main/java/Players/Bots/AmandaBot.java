@@ -1,3 +1,4 @@
+/*
 package Players.Bots;
 
 import Cards.InterfacesGroundclass.Card;
@@ -91,3 +92,4 @@ public class AmandaBot extends LogicBot1 {
         return super.getCardsToGiveAway(numberOfCards);
     }
 }
+*/

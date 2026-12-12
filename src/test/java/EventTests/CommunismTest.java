@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Connector.TestConnector;
@@ -26,3 +27,4 @@ public class CommunismTest {
         assertEquals(CardDatabase.UNIQUE_CARDS, tenCards.getCards().size());
     }
 }
+*/

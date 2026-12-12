@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Connector.Connector;
@@ -17,3 +18,4 @@ public class ThirdTimeLucky extends BaseEvent {
         }
     }
 }
+*/

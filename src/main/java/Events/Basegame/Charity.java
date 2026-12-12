@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Cards.InterfacesGroundclass.Card;
@@ -22,3 +23,4 @@ public class Charity extends BaseEvent {
         }
     }
 }
+*/

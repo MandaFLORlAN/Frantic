@@ -16,10 +16,11 @@ import static Players.CardSorter.sortCardsLikeMe;
 
 public class LogicBot1 extends RandomBot {
 
-    public LogicBot1(String playerName, Connector connector) {
-        super(playerName, connector);
+    public LogicBot1(String playerName) {
+        super(playerName);
     }
-
+    //TODO rebuild with new system
+/*
     @Override
     public void playMove() {
         this.cards = sortCardsLikeMe(this.cards);
@@ -103,6 +104,6 @@ public class LogicBot1 extends RandomBot {
             cardsToGiveAway.add(this.cards.get(i));
         }
         return cardsToGiveAway;
-    }
+    }*/
 
 }

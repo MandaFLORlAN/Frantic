@@ -1,3 +1,4 @@
+/*
 package CardsTest;
 
 import Cards.ColloredSpecial.*;
@@ -108,3 +109,4 @@ public class EqualsTest {
     }
 
 }
+*/

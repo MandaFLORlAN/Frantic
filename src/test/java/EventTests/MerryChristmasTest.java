@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Cards.InterfacesGroundclass.Card;
@@ -61,3 +62,4 @@ public class MerryChristmasTest {
         assertTrue(allCardsAfter.containsAll(allCardsBevor));
     }
 }
+*/

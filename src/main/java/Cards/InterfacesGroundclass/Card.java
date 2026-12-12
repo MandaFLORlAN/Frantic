@@ -2,6 +2,7 @@ package Cards.InterfacesGroundclass;
 
 import Enums.Color;
 import Game.GameState;
+import Players.Player;
 import Repository.CardDatabase;
 
 import java.util.HashSet;
@@ -22,7 +23,7 @@ public abstract class Card {
         this.color = color;
     }
 
-    public boolean isPlayable(GameState gs, String executor) {
+    public boolean isPlayable(GameState gs, Player Executor) {
         return false;
     }
 
@@ -43,18 +44,7 @@ public abstract class Card {
     }
 
 
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null) return false;
-        if (obj instanceof Card) {
-            Card card = (Card) obj;
-            if (card instanceof WishCard) {
-                return card.getName().split(": ")[0].equals(this.name.split(": ")[0]);
-            }
-            return card.getName().equals(this.name);
-        }
-        return false;
-    }
+    //TODO override equals in the classes
 
     @Override
     public String toString() {

@@ -3,6 +3,7 @@ package Cards.InterfacesGroundclass;
 import Connector.Connector;
 import Enums.Color;
 import Game.GameState;
+import Players.Player;
 
 public abstract class BasicWishcard extends BasicAttackCard implements WishCard, SpecialCard{
     public BasicWishcard(String name, int number, Color color) {
@@ -19,7 +20,7 @@ public abstract class BasicWishcard extends BasicAttackCard implements WishCard,
     }
 
     @Override
-    public boolean isPlayable(GameState gs, String executor) {
+    public boolean isPlayable(GameState gs, Player executor) {
         return true;
     }
 }

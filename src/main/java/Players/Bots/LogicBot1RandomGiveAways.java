@@ -9,7 +9,7 @@ import java.util.Random;
 
 public class LogicBot1RandomGiveAways extends LogicBot1{
     public LogicBot1RandomGiveAways(String playerName, Connector connector) {
-        super(playerName, connector);
+        super(playerName);
     }
 
     @Override

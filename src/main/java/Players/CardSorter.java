@@ -4,13 +4,10 @@ import Cards.ColloredSpecial.Exchange;
 import Cards.ColloredSpecial.Gift;
 import Cards.InterfacesGroundclass.Card;
 import Cards.InterfacesGroundclass.SpecialCard;
-import Cards.NormalAndCurses.BasicCurse;
-import Cards.NormalAndCurses.BlackCard;
-import Cards.NormalAndCurses.RegularCard;
+import Cards.NormalAndCurses.*;
 import Cards.Wishcards.Counterattack;
 import Cards.Wishcards.NiceTry;
 import Enums.Color;
-import GeneticAlgorythem.CardGenetic;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -65,8 +62,8 @@ public class CardSorter {
                 terribleCards.add(card);
             } else if (card instanceof Exchange || card instanceof Gift) {
                 giftCards.add(card);
-            } else if (card instanceof RegularCard) {
-                regularCards.add(card);
+/*            } else if (card instanceof RegularCard) {
+                regularCards.add(card);*/
             } else if (card instanceof NiceTry || card instanceof Counterattack) {
                 neverPlayCards.add(card);
             } else if (card instanceof SpecialCard) {

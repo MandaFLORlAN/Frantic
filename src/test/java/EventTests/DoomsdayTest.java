@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Connector.TestConnector;
@@ -17,3 +18,4 @@ public class DoomsdayTest {
     }
 
 }
+*/

@@ -1,8 +1,10 @@
+/*
 package Cards.NormalAndCurses;
 
 import Cards.InterfacesGroundclass.Card;
 import Enums.Color;
 import Game.GameState;
+import Players.Player;
 
 public class RegularCard extends Card {
     public RegularCard(int number, Color color) {
@@ -10,10 +12,12 @@ public class RegularCard extends Card {
             , number, number, color);
     }
     @Override
-    public boolean isPlayable(GameState gs, String executor) {
-        if (gs.getPlayableNumber() == this.number) return true;
-        if (gs.getPlayableColor() == this.color) return true;
+    public boolean isPlayable(GameState gs, Player executor) {
+        if (gs.lastCard().getNumber() == this.number) return true;
+        if (gs.lastCard().getColor() == this.color) return true;
         return false;
     }
 
 }
+
+*/

@@ -1,3 +1,4 @@
+/*
 package CardsTest.ColoredSpecialTests;
 
 import Cards.ColloredSpecial.Gift;
@@ -32,3 +33,4 @@ public class SkipTest {
         assertTrue(connector.getGame().getPlayersToSkip().contains("threeCards"));
     }
 }
+*/

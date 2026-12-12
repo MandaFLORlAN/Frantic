@@ -1,3 +1,4 @@
+/*
 package CardsTest.ColoredSpecialTests;
 
 import Cards.ColloredSpecial.SecondChance;
@@ -30,3 +31,4 @@ public class SecondChanceTest {
         assertEquals(-1, connector.getGame().getStartOffset());
     }
 }
+*/

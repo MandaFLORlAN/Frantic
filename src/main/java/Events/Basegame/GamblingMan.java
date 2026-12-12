@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Cards.InterfacesGroundclass.Card;
@@ -36,3 +37,4 @@ public class GamblingMan extends BaseEvent {
         }
     }
 }
+*/

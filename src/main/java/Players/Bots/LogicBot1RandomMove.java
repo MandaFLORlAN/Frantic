@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Random;
 
 public class LogicBot1RandomMove extends LogicBot1 {
-    public LogicBot1RandomMove(String playerName, Connector connector) {
-        super(playerName, connector);
+    public LogicBot1RandomMove(String playerName) {
+        super(playerName);
     }
-
+/*
     @Override
     public void playMove() {
         List<Card> playableCards = new ArrayList<>();
@@ -31,5 +31,5 @@ public class LogicBot1RandomMove extends LogicBot1 {
         } else {
             connector.wantsToPlay(this.playerName, null);
         }
-    }
+    }*/
 }

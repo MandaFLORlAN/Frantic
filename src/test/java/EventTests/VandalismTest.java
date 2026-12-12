@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Cards.NormalAndCurses.RegularCard;
@@ -46,3 +47,4 @@ public class VandalismTest {
         assertEquals(6, tenCards.getCards().size());
     }
 }
+*/

@@ -1,3 +1,4 @@
+/*
 package Cards.Wishcards;
 
 import Cards.InterfacesGroundclass.Card;
@@ -33,3 +34,4 @@ public class FantasticFour extends Fantastic {
     }
 
 }
+*/

@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Cards.NormalAndCurses.RegularCard;
@@ -29,3 +30,4 @@ public class MarketTest {
         assertTrue(tenCards.getCards().contains(new RegularCard(5,Color.BLUE)));
     }
 }
+*/

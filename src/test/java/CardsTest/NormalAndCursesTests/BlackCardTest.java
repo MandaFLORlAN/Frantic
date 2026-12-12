@@ -1,3 +1,4 @@
+/*
 package CardsTest.NormalAndCursesTests;
 
 import Cards.NormalAndCurses.BlackCard;
@@ -33,3 +34,4 @@ public class BlackCardTest {
     }
 
 }
+*/

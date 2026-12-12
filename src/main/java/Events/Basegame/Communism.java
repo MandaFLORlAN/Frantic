@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Connector.Connector;
@@ -19,3 +20,4 @@ public class Communism extends BaseEvent {
         }
     }
 }
+*/

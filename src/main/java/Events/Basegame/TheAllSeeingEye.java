@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Cards.InterfacesGroundclass.Card;
@@ -19,3 +20,4 @@ public class TheAllSeeingEye extends BaseEvent {
         connector.tellAllPlayers(sb.toString());
     }
 }
+*/

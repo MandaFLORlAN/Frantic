@@ -1,3 +1,4 @@
+/*
 package Cards.ColloredSpecial;
 
 import Cards.InterfacesGroundclass.Card;
@@ -19,3 +20,4 @@ public class Skip extends BaseColoredSpecial{
     }
 
 }
+*/

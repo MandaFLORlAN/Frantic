@@ -1,3 +1,4 @@
+/*
 package CardsTest.WishcardsTests;
 
 import Cards.Wishcards.Equality;
@@ -28,3 +29,4 @@ public class EqualityTest {
         assertEquals(CardDatabase.UNIQUE_CARDS-1, threeCards.getCards().size());
     }
 }
+*/

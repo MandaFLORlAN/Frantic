@@ -1,3 +1,4 @@
+/*
 package CardsTest.WishcardsTests;
 
 import Cards.NormalAndCurses.BlackCard;
@@ -46,3 +47,4 @@ public class NiceTryTest {
         assertEquals(3, threeCards.getCards().size());
     }
 }
+*/

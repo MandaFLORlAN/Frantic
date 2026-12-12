@@ -9,8 +9,8 @@ import java.util.List;
 public abstract class BaseEvent implements Event{
     public BaseEvent() {
     }
-
-    protected List<String> playersWithMostCards(GameState gameState) {
+//TODO rework with the new gamestate model/ directly with the game
+/*    protected List<String> playersWithMostCards(GameState gameState) {
         List<String> maxPlayers = new ArrayList<>();
         int currentMax = 0;
         for (String player: gameState.getCards().keySet()) {
@@ -38,7 +38,7 @@ public abstract class BaseEvent implements Event{
             }
         }
         return maxPlayers;
-    }
+    }*/
 
     protected List<String> playersInOrders(Connector connecter, String startPlayer) {
         List<String> players = connecter.getAllPlayerNames();

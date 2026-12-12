@@ -1,22 +1,5 @@
 package TestHelper;
 
-import Cards.ColloredSpecial.Exchange;
-import Cards.ColloredSpecial.TROUBLEMAKER;
-import Cards.InterfacesGroundclass.Card;
-import Cards.NormalAndCurses.FuckYou;
-import Cards.NormalAndCurses.RegularCard;
-import Cards.Wishcards.Fantastic;
-import Cards.Wishcards.FantasticFour;
-import Cards.Wishcards.NiceTry;
-import Connector.TestConnector;
-import Enums.Color;
-import Game.Game;
-import Game.PointBasedGame;
-import Game.GameState;
-import Players.Player;
-import Players.TestHelpingBot;
-import Repository.CardDatabase;
-import Repository.FranticConfigs;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,6 +13,13 @@ public class TestCaseProvider {
         cards.put("Player:2", 6);
         cards.put("Player:3", 7);
         return cards;
+    }
+
+/*    public static List<Player> getTestPlayers() {
+        Player threeCards = new TestHelpingBot("threeCards");
+        Player hasAll = new TestHelpingBot("hasAll");
+        Player fiveCards = new TestHelpingBot("fiveCards");
+        Player tenCards = new TestHelpingBot("tenCards");
     }
 
     public static GameState getRedFive() {
@@ -144,5 +134,5 @@ public class TestCaseProvider {
         game.getGameState().setCards(cards);
         connector.updateGamestate(game.getGameState());
         return connector;
-    }
+    }*/
 }

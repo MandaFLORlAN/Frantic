@@ -1,3 +1,4 @@
+/*
 package Players.Bots;
 
 import Cards.InterfacesGroundclass.Card;
@@ -107,3 +108,4 @@ public class DummyBot extends LogicBot1 {
     }
 
 }
+*/

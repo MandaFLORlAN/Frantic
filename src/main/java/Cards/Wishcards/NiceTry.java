@@ -1,3 +1,4 @@
+/*
 package Cards.Wishcards;
 
 import Cards.InterfacesGroundclass.BasicWishcard;
@@ -17,3 +18,4 @@ public class NiceTry extends BasicWishcard {
     }
 
 }
+*/

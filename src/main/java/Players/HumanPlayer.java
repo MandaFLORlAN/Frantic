@@ -10,18 +10,18 @@ import java.util.*;
 import static Players.CardSorter.sortCardsLikeMe;
 
 public class HumanPlayer extends RandomBot {
-    public HumanPlayer(String playerName, Connector connector) {
-        super(playerName, connector);
+    public HumanPlayer(String playerName) {
+        super(playerName);
     }
 
     @Override
-    public void playMove() {
+    public Card getMove() {
         displayGamestate();
         List<Card> playableCards = new ArrayList<>();
         System.out.println("Your cards are:");
         for (Card card : this.cards) {
             String cardLine = card.getName();
-            if (card.isPlayable(this.gameState, this.playerName)) {
+            if (card.isPlayable(this.gameState, this)) {
                 cardLine += ":" + playableCards.size();
                 playableCards.add(card);
             }
@@ -30,15 +30,12 @@ public class HumanPlayer extends RandomBot {
         System.out.println("witch card do you want to play? (" + playableCards.size() + " to draw)");
         int move = getIntInput(playableCards.size());
         if (move == playableCards.size()) {
-            connector.wantsToPlay(this.playerName, null);
+            return null;
         } else {
-            Card card = playableCards.get(move);
-            if (connector.wantsToPlay(this.playerName, card)) {
-                this.cards.remove(card);
-                connector.executeSpecialFunction(this.playerName, card);
-            }
+            return playableCards.get(move);
         }
     }
+
 
     private int getIntInput(int max) {
         Scanner scanner = new Scanner(System.in);
@@ -90,8 +87,9 @@ public class HumanPlayer extends RandomBot {
 
     @Override
     public List<String> getTargets(String message, int numberOfTargets) {
-        List<String> players = new ArrayList<>(this.gameState.getCards().keySet());
+
         List<String> targets = new ArrayList<>();
+/*      List<String> players = new ArrayList<>(this.gameState.getCards().keySet());
         players.remove(this.playerName);
         for (int i = 0; i < players.size(); i++) {
             System.out.println(players.get(i) + ": " + i);
@@ -100,7 +98,7 @@ public class HumanPlayer extends RandomBot {
         while (targets.size() < numberOfTargets) {
             int input = getIntInput(players.size());
             targets.add(players.get(input));
-        }
+        }*/
         return targets;
     }
 
@@ -177,10 +175,10 @@ public class HumanPlayer extends RandomBot {
 
     private void displayGamestate() {
         this.cards = sortCardsLikeMe(this.cards);
-        for (String playerName : this.gameState.getCards().keySet()) {
-            System.out.println(playerName + ": " + this.gameState.getCards().get(playerName));
+        for (String playerName : this.gameState.cardsPerPlayer().keySet()) {
+            System.out.println(playerName + ": " + this.gameState.cardsPerPlayer().get(playerName));
         }
-        System.out.println("Last Played: " + this.gameState.getLastCardName());
+        System.out.println("Last Played: " + this.gameState.lastCard().getName());
     }
 
 }

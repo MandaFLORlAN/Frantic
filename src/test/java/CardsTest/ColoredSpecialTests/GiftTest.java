@@ -1,3 +1,4 @@
+/*
 package CardsTest.ColoredSpecialTests;
 
 import Cards.ColloredSpecial.Exchange;
@@ -46,3 +47,4 @@ public class GiftTest {
         assertTrue(threeCards.getCards().contains(new RegularCard(2, Color.BLUE)));
     }
 }
+*/

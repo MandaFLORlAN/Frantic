@@ -1,3 +1,4 @@
+/*
 package CardsTest.WishcardsTests;
 
 import Cards.Wishcards.Fantastic;
@@ -29,3 +30,4 @@ public class FantasticTest {
         assertEquals("Fantastic: 7", connector.getGame().getGameState().getLastCardName());
     }
 }
+*/

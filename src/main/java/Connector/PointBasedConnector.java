@@ -1,3 +1,4 @@
+/*
 package Connector;
 
 import Game.PointBasedGame;
@@ -50,3 +51,4 @@ public class PointBasedConnector extends BaseConnector {
         game.timeBomb();
     }
 }
+*/

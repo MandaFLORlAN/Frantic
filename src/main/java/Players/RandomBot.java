@@ -17,12 +17,10 @@ import java.util.Random;
 public class RandomBot implements Player{
     protected String playerName;
     protected List<Card> cards = new ArrayList<>();
-    protected Connector connector;
     protected GameState gameState;
 
-    public RandomBot(String playerName, Connector connector) {
+    public RandomBot(String playerName) {
         this.playerName = playerName;
-        this.connector = connector;
     }
 
     @Override
@@ -53,28 +51,21 @@ public class RandomBot implements Player{
     }
 
     @Override
-    public void playMove() {
+    public Card getMove() {
         List<Card> playableCards = new ArrayList<>();
         for (Card card : cards) {
-            if (card.isPlayable(this.gameState, this.playerName)) {
+            if (card.isPlayable(this.gameState, this)) {
                 playableCards.add(card);
             }
         }
         if (playableCards.isEmpty()) {
-            connector.wantsToPlay(this.playerName, null);
-            return;
+            return null;
         }
-        Card card = playableCards.get(new Random().nextInt(playableCards.size()));
-        if (connector.wantsToPlay(this.playerName, card)) {
-            this.cards.remove(card);
-            connector.executeSpecialFunction(this.playerName, card);
-        } else {
-            connector.wantsToPlay(this.playerName, null);
-        }
+        return playableCards.get(new Random().nextInt(playableCards.size()));
     }
 
     @Override
-    public String getPlayerName() {
+    public String getName() {
         return playerName;
     }
 
@@ -101,13 +92,7 @@ public class RandomBot implements Player{
     @Override
     public List<String> getTargets(String message, int numberOfTargets) {
         List<String> targets = new ArrayList<>();
-        List<String> players = new ArrayList<>(this.gameState.getCards().keySet());
-        players.remove(this.playerName);
-        Random r = new Random();
-        for (int i = 0; i< numberOfTargets; i++) {
-            targets.add(players.get(r.nextInt(players.size())));
-        }
-        players.add(playerName);
+        //TODO new targeting system
         return targets;
     }
 
@@ -134,7 +119,7 @@ public class RandomBot implements Player{
     }
 
     @Override
-    public boolean wantToBlock(String attackCard) {
+    public boolean wantToBlock(Card attackCard) {
         if (this.cards.contains(new Counterattack())) {
             this.cards.remove(new Counterattack());
             return true;

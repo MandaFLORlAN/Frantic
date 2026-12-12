@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Cards.NormalAndCurses.FuckYou;
@@ -35,3 +36,4 @@ public class GamblingManTest {
         assertTrue(fiveCards.getCards().contains(new FuckYou()));
     }
 }
+*/

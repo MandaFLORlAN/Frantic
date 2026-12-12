@@ -4,6 +4,7 @@ import Cards.InterfacesGroundclass.Card;
 import Cards.InterfacesGroundclass.SpecialCard;
 import Connector.Connector;
 import Game.GameState;
+import Players.Player;
 
 public class BlackCard extends Card implements SpecialCard {
     public BlackCard(int number) {
@@ -11,8 +12,8 @@ public class BlackCard extends Card implements SpecialCard {
     }
 
     @Override
-    public boolean isPlayable(GameState gs, String executor) {
-        return gs.getPlayableNumber() == this.getNumber();
+    public boolean isPlayable(GameState gs, Player executor) {
+        return gs.lastCard().getNumber() == this.getNumber();
     }
 
 

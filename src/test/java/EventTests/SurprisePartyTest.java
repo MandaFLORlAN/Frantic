@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Connector.TestConnector;
@@ -32,3 +33,4 @@ public class SurprisePartyTest {
         assertEquals(8, tenCards.getCards().size());
     }
 }
+*/

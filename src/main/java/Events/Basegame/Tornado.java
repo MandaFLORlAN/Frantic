@@ -1,3 +1,4 @@
+/*
 package Events.Basegame;
 
 import Cards.InterfacesGroundclass.Card;
@@ -32,3 +33,4 @@ public class Tornado extends BaseEvent {
 
     private record CardOrigin(Card card, String origin) {}
 }
+*/

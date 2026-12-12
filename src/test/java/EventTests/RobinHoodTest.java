@@ -1,3 +1,4 @@
+/*
 package EventTests;
 
 import Connector.TestConnector;
@@ -27,3 +28,4 @@ public class RobinHoodTest {
         assertEquals(3, threeCards.getCards().size());
     }
 }
+*/

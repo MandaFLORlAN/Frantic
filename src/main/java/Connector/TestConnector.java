@@ -1,3 +1,4 @@
+/*
 package Connector;
 
 import Events.Event;
@@ -36,3 +37,4 @@ public class TestConnector extends BaseConnector {
         event.executeEvent(this, executorName, this.game.getGameState());
     }
 }
+*/

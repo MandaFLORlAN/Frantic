@@ -1,3 +1,4 @@
+/*
 package Cards.Wishcards;
 
 import Cards.InterfacesGroundclass.BasicWishcard;
@@ -18,3 +19,4 @@ public class Counterattack extends BasicWishcard {
     }
 
 }
+*/

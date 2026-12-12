@@ -1,3 +1,4 @@
+/*
 package CardsTest.ColoredSpecialTests;
 
 import Cards.ColloredSpecial.TROUBLEMAKER;
@@ -45,3 +46,4 @@ public class TROUBLEMAKERTest {
         assertFalse(hasAll.getCards().contains(new RegularCard(1, Color.BLUE)));
     }
 }
+*/

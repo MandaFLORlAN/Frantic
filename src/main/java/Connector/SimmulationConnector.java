@@ -1,3 +1,4 @@
+/*
 package Connector;
 
 import Cards.InterfacesGroundclass.Card;
@@ -28,7 +29,9 @@ public class SimmulationConnector extends BaseConnector {
                 lastTimestamp = LocalDateTime.now();
             }
             super.startGame(players);
-            /*logs = "";*/
+            */
+/*logs = "";*//*
+
         }
         System.out.println(logs);
     }
@@ -57,6 +60,9 @@ public class SimmulationConnector extends BaseConnector {
         for (Player player : players.values()) {
             player.updateGameActions(message);
         }
-        /*logs += message + "\n";*/
+        */
+/*logs += message + "\n";*//*
+
     }
 }
+*/

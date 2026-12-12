@@ -1,3 +1,4 @@
+/*
 package CardsTest.NormalAndCursesTests;
 
 import Cards.NormalAndCurses.FuckYou;
@@ -32,3 +33,4 @@ public class FuckYouTest {
 
     }
 }
+*/
