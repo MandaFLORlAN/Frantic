@@ -2,7 +2,6 @@ package Game;
 
 import Cards.InterfacesGroundclass.Card;
 import Cards.InterfacesGroundclass.WishCard;
-import Connector.*;
 import Players.HumanPlayer;
 import Players.Player;
 import Players.RandomBot;

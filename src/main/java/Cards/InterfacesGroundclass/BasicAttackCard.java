@@ -1,6 +1,5 @@
 package Cards.InterfacesGroundclass;
 
-import Connector.Connector;
 import Enums.Color;
 import Game.GameState;
 
@@ -11,7 +10,7 @@ public abstract class BasicAttackCard extends Card {
     public BasicAttackCard(String name, int number, Color color) {
         super(name, number, 7, color);
     }
-
+/*
     protected String getTarget(String executor, String message, Connector connector, SpecialCard attackingCard, GameState gs) {
         String target = connector.getPlayerTargets(executor, message, 1).getFirst();
         if (connector.wantToBlock(target, message)) {
@@ -30,5 +29,5 @@ public abstract class BasicAttackCard extends Card {
             }
         }
         return targets;
-    }
+    }*/
 }

@@ -1,17 +1,13 @@
+
 package Players;
 
 import Cards.InterfacesGroundclass.Card;
-import Cards.InterfacesGroundclass.WishCard;
-import Cards.Wishcards.Counterattack;
-import Connector.Connector;
 import Enums.Color;
 import Enums.FantasticOptions;
 import Game.GameState;
-import org.w3c.dom.css.Counter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 
 public class RandomBot implements Player{
@@ -120,12 +116,13 @@ public class RandomBot implements Player{
 
     @Override
     public boolean wantToBlock(Card attackCard) {
-        if (this.cards.contains(new Counterattack())) {
+        return false;
+        /*if (this.cards.contains(new Counterattack())) {
             this.cards.remove(new Counterattack());
             return true;
         } else {
             return false;
-        }
+        }*/
     }
 
     @Override

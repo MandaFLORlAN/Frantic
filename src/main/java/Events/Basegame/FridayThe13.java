@@ -1,14 +1,14 @@
-/*
 package Events.Basegame;
 
-import Connector.Connector;
 import Events.BaseEvent;
+import Game.Game;
 import Game.GameState;
+import Players.Player;
 
 public class FridayThe13 extends BaseEvent {
     @Override
-    public void executeEvent(Connector connector, String executor, GameState gameState) {
-        connector.tellAllPlayers("Its Friday the 13. and a serial Killer is taking its Rounds around the City!!!" +
+    public void executeEvent(Game game, Player executor, GameState gameState) {
+        game.tellAllPlayers("Its Friday the 13. and a serial Killer is taking its Rounds around the City!!!" +
                 "But just in a Movie its a normal Friday but alesow" +
                 """
         I see the player you mean.
@@ -90,4 +90,4 @@ public class FridayThe13 extends BaseEvent {
 
     }
 }
-*/
+

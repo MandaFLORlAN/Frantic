@@ -1,12 +1,9 @@
 package Players;
 
-import Cards.ColloredSpecial.Exchange;
-import Cards.ColloredSpecial.Gift;
+
 import Cards.InterfacesGroundclass.Card;
 import Cards.InterfacesGroundclass.SpecialCard;
 import Cards.NormalAndCurses.*;
-import Cards.Wishcards.Counterattack;
-import Cards.Wishcards.NiceTry;
 import Enums.Color;
 
 import java.util.ArrayList;
@@ -47,7 +44,7 @@ public class CardSorter {
         return sortedCards;
     }
 
-    public static Map<String, List<Card>> sortCardsInPriorityCategory(List<Card> cards) {
+    /*public static Map<String, List<Card>> sortCardsInPriorityCategory(List<Card> cards) {
         Map<String, List<Card>> sortedCards = new HashMap<>();
         List<Card> terribleCards = new ArrayList<>();
         List<Card> giftCards = new ArrayList<>();
@@ -62,8 +59,8 @@ public class CardSorter {
                 terribleCards.add(card);
             } else if (card instanceof Exchange || card instanceof Gift) {
                 giftCards.add(card);
-/*            } else if (card instanceof RegularCard) {
-                regularCards.add(card);*/
+            } else if (card instanceof RegularCard) {
+                regularCards.add(card);*//*
             } else if (card instanceof NiceTry || card instanceof Counterattack) {
                 neverPlayCards.add(card);
             } else if (card instanceof SpecialCard) {
@@ -78,7 +75,7 @@ public class CardSorter {
         sortedCards.put("neverPlayCards", neverPlayCards);
         return sortedCards;
     }
-
+*/
     public static List<Card> sortByNumber(List<Card> cardsToSort) {
         List<Card> sortedCards = new ArrayList<>();
         int currentSelector = 1;
@@ -128,7 +125,7 @@ public class CardSorter {
         return groupedCards;
     }
 
-    public static List<Card> sortCardsByGenes(List<Card> cards, CardGenetic cardGenetic) {
+/*    public static List<Card> sortCardsByGenes(List<Card> cards, CardGenetic cardGenetic) {
         List<Card> returnList = new ArrayList<>();
         List<String> order = cardGenetic.getOrder();
         for (String cardName : order) {
@@ -139,5 +136,5 @@ public class CardSorter {
             }
         }
         return returnList;
-    }
+    }*/
 }

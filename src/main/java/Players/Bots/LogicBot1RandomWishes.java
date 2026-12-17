@@ -1,6 +1,6 @@
+/*
 package Players.Bots;
 
-import Connector.Connector;
 import Enums.Color;
 import Enums.FantasticOptions;
 
@@ -24,3 +24,4 @@ public class LogicBot1RandomWishes extends LogicBot1{
     }
 
 }
+*/

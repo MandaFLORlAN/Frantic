@@ -1,19 +1,18 @@
 package Players;
 
 import Cards.InterfacesGroundclass.Card;
-import Connector.Connector;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
+/*
 public class TestHelpingBot extends RandomBot {
 
     public TestHelpingBot(String playerName, Connector connector) {
         super(playerName);
     }
 //TODO rework testing to work with new game loop
-/*
+
 
     @Override
     public String fantasticWish() {
@@ -65,6 +64,7 @@ public class TestHelpingBot extends RandomBot {
         }
         return chosenCards;
     }
-*/
+
 
 }
+*/

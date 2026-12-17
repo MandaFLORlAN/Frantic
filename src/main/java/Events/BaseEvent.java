@@ -1,6 +1,5 @@
 package Events;
 
-import Connector.Connector;
 import Game.GameState;
 
 import java.util.ArrayList;
@@ -9,8 +8,8 @@ import java.util.List;
 public abstract class BaseEvent implements Event{
     public BaseEvent() {
     }
-//TODO rework with the new gamestate model/ directly with the game
-/*    protected List<String> playersWithMostCards(GameState gameState) {
+/*
+    protected List<String> playersWithMostCards(GameState gameState) {
         List<String> maxPlayers = new ArrayList<>();
         int currentMax = 0;
         for (String player: gameState.getCards().keySet()) {
@@ -38,7 +37,8 @@ public abstract class BaseEvent implements Event{
             }
         }
         return maxPlayers;
-    }*/
+    }
+
 
     protected List<String> playersInOrders(Connector connecter, String startPlayer) {
         List<String> players = connecter.getAllPlayerNames();
@@ -49,6 +49,7 @@ public abstract class BaseEvent implements Event{
         }
         return playersInOrders;
     }
+*/
 
     protected List<String> sortPlayerInOrder(List<String> players, List<String> order) {
         List<String> playersInOrders = new ArrayList<>();

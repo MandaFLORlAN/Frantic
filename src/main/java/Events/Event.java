@@ -1,8 +1,9 @@
 package Events;
 
-import Connector.Connector;
+import Game.Game;
 import Game.GameState;
+import Players.Player;
 
 public interface Event {
-    void executeEvent(Connector connector, String executor, GameState gameState);
+    void executeEvent(Game game, Player executor, GameState gameState);
 }

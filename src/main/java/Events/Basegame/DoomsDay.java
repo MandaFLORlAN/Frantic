@@ -1,6 +1,5 @@
 package Events.Basegame;
 
-import Connector.Connector;
 import Events.PointBasedEvent;
 import Game.GameState;
 

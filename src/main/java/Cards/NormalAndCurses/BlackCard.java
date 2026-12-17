@@ -18,8 +18,8 @@ public class BlackCard extends Card implements SpecialCard {
 
 
     @Override
-    public void executeSpecialFunction(String executorName, Game game, GameState gs) {
-
+    public void executeSpecialFunction(Player executor, Game game, GameState gs) {
+        game.startEvent(executor);
     }
 }
 

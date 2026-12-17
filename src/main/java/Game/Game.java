@@ -1,6 +1,7 @@
 package Game;
 
 import Cards.InterfacesGroundclass.Card;
+import Events.Event;
 import Players.Player;
 import Repository.CardDatabase;
 
@@ -10,6 +11,8 @@ public class Game {
     private final List<Player> players;
     private List<Card> pile;
     private final List<Card> playedCards = new ArrayList<>();
+    private List<Event> eventPile;
+    private final List<Event> playedEvents = new ArrayList<>();
     private Card lastPlayedCard = null;
     private Player currentPlayer;
 
@@ -20,8 +23,10 @@ public class Game {
         this.startCards = startCards;
     }
 
+    //Basic game functions
     public List<Player> startGame() {
         this.pile = CardDatabase.getShuffledCards();
+        this.eventPile = CardDatabase.getShuffledEvents();
         for (Player player : players) {
             for (int i = 0; i < startCards; i++) {
                 player.addCard(pile.removeFirst());
@@ -38,10 +43,10 @@ public class Game {
         do {
             Card move = currentPlayer.getMove();
             if (move == null) {
-                notifyplayers(currentPlayer.getName() + " drew a card");
+                tellAllPlayers(currentPlayer.getName() + " drew a card");
                 currentPlayer.addCard(getNextCard());
             } else {
-                notifyplayers(currentPlayer.getName() + " played " + move.getName());
+                tellAllPlayers(currentPlayer.getName() + " played " + move.getName());
                 this.lastPlayedCard = move;
                 currentPlayer.removeCard(move);
             }
@@ -74,22 +79,36 @@ public class Game {
         return pile.removeFirst();
     }
 
-    private void notifyplayers(String message) {
+    //EventFunctions
+    public void startEvent(Player executor) {
+        if (eventPile.isEmpty()){
+            eventPile = CardDatabase.getShuffledEvents();
+        }
+        Event event = eventPile.getFirst();
+        event.executeEvent(this, executor, getCurrentGamestate());
+    }
+
+    //Player Interaction
+    public void tellAllPlayers(String message) {
         for (Player p : players) {
             p.updateGameActions(message);
         }
     }
 
     private void updateGamestateToAll() {
-        //TODO try if keeping map and updating each move is faster
-        Map<String, Integer> cardsPerPlayer = new HashMap<>();
-        for (Player p : players) {
-            cardsPerPlayer.put(p.getName(), p.getCards().size());
-        }
-        GameState gs = new GameState(this.lastPlayedCard, cardsPerPlayer);
+        GameState gs = getCurrentGamestate();
         for (Player p : players) {
             p.updateGamestate(gs);
         }
     }
 
+    private GameState getCurrentGamestate() {
+        //TODO try if keeping map and updating each move is faster
+        //TODO deffinitiv umschribä
+        Map<String, Integer> cardsPerPlayer = new HashMap<>();
+        for (Player p : players) {
+            cardsPerPlayer.put(p.getName(), p.getCards().size());
+        }
+        return new GameState(this.lastPlayedCard, cardsPerPlayer);
+    }
 }

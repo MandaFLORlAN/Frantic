@@ -1,4 +1,3 @@
-/*
 package Cards.NormalAndCurses;
 
 import Cards.InterfacesGroundclass.Card;
@@ -19,5 +18,3 @@ public class RegularCard extends Card {
     }
 
 }
-
-*/

@@ -1,8 +1,9 @@
 package Cards.InterfacesGroundclass;
 
-import Connector.Connector;
+import Game.Game;
 import Game.GameState;
+import Players.Player;
 
 public interface SpecialCard {
-    void executeSpecialFunction(String executorName, Game game, GameState gs);
+    void executeSpecialFunction(Player executor, Game game, GameState gs);
 }

@@ -1,7 +1,6 @@
 package Players.Bots;
 
 import Cards.InterfacesGroundclass.Card;
-import Connector.Connector;
 
 import java.util.ArrayList;
 import java.util.List;
