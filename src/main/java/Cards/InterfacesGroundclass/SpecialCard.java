@@ -4,5 +4,5 @@ import Connector.Connector;
 import Game.GameState;
 
 public interface SpecialCard {
-    void executeSpecialFunction(String executorName, Connector connector, GameState gs);
+    void executeSpecialFunction(String executorName, Game game, GameState gs);
 }

@@ -2,7 +2,7 @@ package Cards.NormalAndCurses;
 
 import Cards.InterfacesGroundclass.Card;
 import Cards.InterfacesGroundclass.SpecialCard;
-import Connector.Connector;
+import Game.Game;
 import Game.GameState;
 import Players.Player;
 
@@ -18,8 +18,8 @@ public class BlackCard extends Card implements SpecialCard {
 
 
     @Override
-    public void executeSpecialFunction(String executorName, Connector connector, GameState gs) {
-        connector.triggerEvent(executorName);
+    public void executeSpecialFunction(String executorName, Game game, GameState gs) {
+
     }
 }
 

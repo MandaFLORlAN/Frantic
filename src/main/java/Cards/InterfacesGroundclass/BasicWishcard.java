@@ -1,3 +1,4 @@
+/*
 package Cards.InterfacesGroundclass;
 
 import Connector.Connector;
@@ -24,3 +25,4 @@ public abstract class BasicWishcard extends BasicAttackCard implements WishCard,
         return true;
     }
 }
+*/
