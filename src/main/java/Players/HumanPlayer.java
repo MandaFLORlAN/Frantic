@@ -122,25 +122,25 @@ public class HumanPlayer extends RandomBot {
     }
 
     @Override
-    public String fantasticWish() {
+    public FantasticOptions fantasticWish() {
         System.out.println("What fantastic option do you wish for.");
         FantasticOptions[] options = FantasticOptions.values();
         for (int i = 0; i < options.length; i++) {
             System.out.println(options[i].toString() + ": " + i);
         }
         int input = getIntInput(options.length);
-        return options[input].toString();
+        return options[input];
     }
 
     @Override
-    public String wishColor() {
+    public Color wishColor() {
         System.out.println("What color do you wish for.");
         Color[] options = Color.values();
         for (int i = 0; i < options.length; i++) {
             System.out.println(options[i].toString() + ": " + i);
         }
         int input = getIntInput(options.length);
-        return options[input].toString();
+        return options[input];
     }
 
     @Override

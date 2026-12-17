@@ -1,70 +1,56 @@
 package Players;
 
 import Cards.InterfacesGroundclass.Card;
+import Enums.Color;
+import Enums.FantasticOptions;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-/*
+import java.util.Random;
+
 public class TestHelpingBot extends RandomBot {
 
-    public TestHelpingBot(String playerName, Connector connector) {
+    private int[] moves;
+    private int index = 0;
+    private List<String> console = new ArrayList<>();
+
+    private int moveNum() {
+        index = (index + 1) % moves.length;
+        return moves[index];
+    }
+
+    public TestHelpingBot(String playerName, int[] moves) {
         super(playerName);
-    }
-//TODO rework testing to work with new game loop
-
-
-    @Override
-    public String fantasticWish() {
-        return "SEVEN";
+        this.moves = moves;
     }
 
     @Override
-    public String wishColor() {
-        return "BLUE";
+    public void updateGameActions(String message) {
+        console.add(message);
     }
 
     @Override
-    public List<String> getTargets(String message, int numberOfTargets) {
-        List<String> targets = new ArrayList<>();
-            List<String> players = new ArrayList<>(this.gameState.getCards().keySet());
-            int i = 0;
-            while (targets.size() < numberOfTargets) {
-                String target = players.get(i%players.size());
-                if (!Objects.equals(target, this.playerName)) targets.add(target);
-                i++;
+    public Card getMove() {
+        List<Card> playableCards = new ArrayList<>();
+        for (Card card : cards) {
+            if (card.isPlayable(this.gameState, this)) {
+                playableCards.add(card);
             }
-        return targets;
-    }
-
-    @Override
-    public List<Card> getCardsToGiveAway(int numberOfCards) {
-        List<Card> cardsToGiveAway = new ArrayList<>();
-        if (this.cards.size()<numberOfCards) numberOfCards = this.cards.size();
-        for (int i = 0; i < numberOfCards; i++) {
-            cardsToGiveAway.add(this.cards.get(i));
         }
-        return cardsToGiveAway;
-    }
-
-    @Override
-    public Card drawRandomCard() {
-        if (this.cards.isEmpty()) {
+        if (playableCards.isEmpty()) {
             return null;
         }
-        return this.cards.getFirst();
+        return playableCards.get(moveNum());
     }
 
     @Override
-    public List<Card> choseCards(List<Card> cards, int numberOfCards) {
-        List<Card> chosenCards = new ArrayList<>();
-        if (this.cards.size()<numberOfCards) numberOfCards = this.cards.size();
-        for (int i = 0; i < numberOfCards; i++) {
-            chosenCards.add(cards.get(i));
-        }
-        return chosenCards;
+    public FantasticOptions fantasticWish() {
+        return FantasticOptions.values()[this.moveNum()];
     }
 
-
+    @Override
+    public Color wishColor() {
+        return Color.values()[this.moveNum()];
+    }
 }
-*/

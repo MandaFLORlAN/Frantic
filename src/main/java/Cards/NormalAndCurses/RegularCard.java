@@ -17,4 +17,11 @@ public class RegularCard extends Card {
         return false;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj.getClass() == this.getClass()) {
+            return this.number == ((RegularCard) obj).number && this.color == ((RegularCard) obj).color;
+        }
+        return false;
+    }
 }

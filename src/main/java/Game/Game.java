@@ -1,6 +1,10 @@
 package Game;
 
+import Cards.InterfacesGroundclass.BasicWishcard;
 import Cards.InterfacesGroundclass.Card;
+import Cards.InterfacesGroundclass.WishCard;
+import Cards.Wishcards.Fantastic;
+import Enums.Color;
 import Events.Event;
 import Players.Player;
 import Repository.CardDatabase;
@@ -46,9 +50,10 @@ public class Game {
                 tellAllPlayers(currentPlayer.getName() + " drew a card");
                 currentPlayer.addCard(getNextCard());
             } else {
-                tellAllPlayers(currentPlayer.getName() + " played " + move.getName());
                 this.lastPlayedCard = move;
+                handleSpecialCard(move);
                 currentPlayer.removeCard(move);
+                tellAllPlayers(currentPlayer.getName() + " played " + move);
             }
             currentPlayer = players.get((players.indexOf(currentPlayer) + 1) % players.size());
             updateGamestateToAll();
@@ -62,7 +67,7 @@ public class Game {
             if (p.getCards().isEmpty()) {
                 List<Player> winners = new ArrayList<>();
                 for (Player w : players) {
-                    if (p.getCards().isEmpty()) {
+                    if (w.getCards().isEmpty()) {
                         winners.add(w);
                     }
                 }
@@ -77,6 +82,15 @@ public class Game {
             this.pile = CardDatabase.getShuffledCards();
         }
         return pile.removeFirst();
+    }
+
+    //Specialcard Functions
+    private void handleSpecialCard(Card move) {
+        if (move instanceof BasicWishcard) {
+            ((BasicWishcard) move).executeWish(currentPlayer);
+        } else if (move instanceof Fantastic) {
+            ((Fantastic) move).executeFantasticWish(currentPlayer);
+        }
     }
 
     //EventFunctions

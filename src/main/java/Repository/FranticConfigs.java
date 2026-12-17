@@ -8,7 +8,7 @@ public class FranticConfigs {
         return switch (cardType) {
             case "RegularCard" -> 2;
             case "BlackCard" -> 1;
-            case "Fantastic" -> 12;
+            case "Fantastic" -> 42;
             case "FantasticFour" -> 6;
             case "Equality" -> 4;
             case "Gift" -> 2;

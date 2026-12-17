@@ -11,6 +11,10 @@ public abstract class BasicAttackCard extends Card {
         super(name, number, 7, color);
     }
 /*
+    protected boolean wantExecute(String executorName, Connector connector) {
+        return connector.checkIfPlayerWantEffect(executorName);
+    }
+
     protected String getTarget(String executor, String message, Connector connector, SpecialCard attackingCard, GameState gs) {
         String target = connector.getPlayerTargets(executor, message, 1).getFirst();
         if (connector.wantToBlock(target, message)) {

@@ -3,6 +3,7 @@ package Repository;
 import Cards.ColloredSpecial.*;
 import Cards.InterfacesGroundclass.Card;
 import Cards.NormalAndCurses.*;
+import Cards.Wishcards.Fantastic;
 import Enums.Color;
 import Events.Basegame.FridayThe13;
 import Events.Event;
@@ -18,10 +19,9 @@ public class CardDatabase {
     public static List<Card> getAllCards() {
         List<Card> allCards = new ArrayList<>();
         allCards.addAll(createRegularCards());
-/*
         allCards.addAll(createBlackCards());
         allCards.addAll(createFantasticCards());
-        allCards.addAll(createColorefullSpecialCards());
+/*        allCards.addAll(createColorefullSpecialCards());
         allCards.addAll(createColoredSpecialCards());
         allCards.addAll(createCurses());
 */
@@ -123,16 +123,16 @@ public class CardDatabase {
         return blackCards;
     }
 
-//    public static List<Card> createFantasticCards() {
-//        List<Card> fantasticCards = new ArrayList<>(18);
-//        for (int r = 0; r < ratio("Fantastic"); r++) {
-//            fantasticCards.add(new Fantastic());
-//        }
+    public static List<Card> createFantasticCards() {
+        List<Card> fantasticCards = new ArrayList<>(18);
+        for (int r = 0; r < ratio("Fantastic"); r++) {
+            fantasticCards.add(new Fantastic());
+        }
 //        for (int r = 0; r < ratio("FantasticFour"); r++) {
 //            fantasticCards.add(new FantasticFour());
 //        }
-//        return fantasticCards;
-//    }
+        return fantasticCards;
+    }
 //
 //    public static List<Card> createColorefullSpecialCards() {
 //        List<Card> coloredSpecialCards = new ArrayList<>(10);

@@ -1,6 +1,5 @@
 package Cards.InterfacesGroundclass;
 
-import Enums.Color;
-
 public interface WishCard {
+    public void reset();
 }

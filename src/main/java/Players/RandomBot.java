@@ -2,6 +2,7 @@
 package Players;
 
 import Cards.InterfacesGroundclass.Card;
+/*import Cards.Wishcards.Fantastic;*/
 import Enums.Color;
 import Enums.FantasticOptions;
 import Game.GameState;
@@ -76,13 +77,13 @@ public class RandomBot implements Player{
     }
 
     @Override
-    public String fantasticWish() {
-        return FantasticOptions.values()[new Random().nextInt(FantasticOptions.values().length)].toString();
+    public FantasticOptions fantasticWish() {
+        return FantasticOptions.values()[new Random().nextInt(FantasticOptions.values().length)];
     }
 
     @Override
-    public String wishColor() {
-        return Color.values()[new Random().nextInt(Color.values().length)].toString();
+    public Color wishColor() {
+        return Color.values()[new Random().nextInt(Color.values().length)];
     }
 
     @Override
