@@ -43,9 +43,6 @@ public abstract class Card {
         return value;
     }
 
-
-    //TODO override equals in the classes
-
     @Override
     public String toString() {
         return name;

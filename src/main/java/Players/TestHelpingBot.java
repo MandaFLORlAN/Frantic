@@ -12,12 +12,12 @@ import java.util.Random;
 public class TestHelpingBot extends RandomBot {
 
     private int[] moves;
-    private int index = 0;
-    private List<String> console = new ArrayList<>();
+    private int index = -1;
+    public List<String> console = new ArrayList<>();
 
-    private int moveNum() {
+    private int moveNum(int max) {
         index = (index + 1) % moves.length;
-        return moves[index];
+        return moves[index] % max;
     }
 
     public TestHelpingBot(String playerName, int[] moves) {
@@ -41,16 +41,16 @@ public class TestHelpingBot extends RandomBot {
         if (playableCards.isEmpty()) {
             return null;
         }
-        return playableCards.get(moveNum());
+        return playableCards.get(moveNum(playableCards.size()));
     }
 
     @Override
     public FantasticOptions fantasticWish() {
-        return FantasticOptions.values()[this.moveNum()];
+        return FantasticOptions.values()[this.moveNum(FantasticOptions.values().length)];
     }
 
     @Override
     public Color wishColor() {
-        return Color.values()[this.moveNum()];
+        return Color.values()[this.moveNum(Color.values().length)];
     }
 }

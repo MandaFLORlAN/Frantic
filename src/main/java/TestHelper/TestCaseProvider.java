@@ -1,6 +1,16 @@
 package TestHelper;
 
 
+import Cards.InterfacesGroundclass.Card;
+import Cards.NormalAndCurses.RegularCard;
+import Cards.Wishcards.Fantastic;
+import Enums.Color;
+import Enums.FantasticOptions;
+import Game.GameState;
+import Players.Player;
+import Players.TestHelpingBot;
+import Repository.CardDatabase;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,124 +25,85 @@ public class TestCaseProvider {
         return cards;
     }
 
-/*    public static List<Player> getTestPlayers() {
-        Player threeCards = new TestHelpingBot("threeCards");
-        Player hasAll = new TestHelpingBot("hasAll");
-        Player fiveCards = new TestHelpingBot("fiveCards");
-        Player tenCards = new TestHelpingBot("tenCards");
+    public static List<Player> testPlayers() {
+        List<Player> players = new ArrayList<>();
+
+        players.add(hasAll());
+        players.add(threeCards());
+        players.add(fiveCards());
+        players.add(tenCards());
+
+        return players;
     }
 
-    public static GameState getRedFive() {
-        GameState gameState = new GameState();
-        gameState.setLastCardName("Red: 5");
-        gameState.setPlayableColor(Color.RED);
-        gameState.setPlayableNumber(5);
-        gameState.setCards(getExampleCardMap());
-        return gameState;
-    }
-
-    public static GameState getGreenEight() {
-        GameState gameState = new GameState();
-        gameState.setLastCardName("Green: 8");
-        gameState.setPlayableColor(Color.GREEN);
-        gameState.setPlayableNumber(8);
-        gameState.setCards(getExampleCardMap());
-        return gameState;
-    }
-
-    public static GameState getNull() {
-        GameState gameState = new GameState();
-        gameState.setLastCardName("Fantastic: 6");
-        gameState.setPlayableColor(null);
-        gameState.setPlayableNumber(6);
-        gameState.setCards(getExampleCardMap());
-        return gameState;
-    }
-
-    public static GameState getZero() {
-        GameState gameState = new GameState();
-        gameState.setLastCardName("Fantastic: RED");
-        gameState.setPlayableColor(Color.RED);
-        gameState.setPlayableNumber(0);
-        gameState.setCards(getExampleCardMap());
-        return gameState;
-    }
-
-    public static TestConnector getTestGame() {
-        TestConnector connector = new TestConnector();
-
-        Player threeCards = new TestHelpingBot("threeCards", connector);
-        Player hasAll = new TestHelpingBot("hasAll", connector);
-        Player fiveCards = new TestHelpingBot("fiveCards", connector);
-        Player tenCards = new TestHelpingBot("tenCards", connector);
-
-        List<String> playerNames = new ArrayList<>();
-        playerNames.add(threeCards.getPlayerName());
-        playerNames.add(hasAll.getPlayerName());
-        playerNames.add(fiveCards.getPlayerName());
-        playerNames.add(tenCards.getPlayerName());
-
-        Game game = new Game(playerNames, connector);
-        Map<String, Player> players = new HashMap<>();
-        players.put("threeCards", threeCards);
-        players.put("hasAll", hasAll);
-        players.put("fiveCards", fiveCards);
-        players.put("tenCards", tenCards);
-        connector.setState(game, players, playerNames);
-
-        List<Card> allCardsOnce = CardDatabase.getAllCardsOnce();
-        for (Card card : allCardsOnce) {
-            connector.addCardToPlayer("hasAll", card);
-            game.addCardToPlayer("hasAll", card);
+    public static Player hasAll() {
+        Player hasAll = new TestHelpingBot("hasAll", new int[]{42,13,2,78,5});
+        for (Card c : CardDatabase.getAllCardsOnce()) {
+            hasAll.addCard(c);
         }
-        connector.addCardToPlayer("threeCards", new RegularCard(7, Color.RED));
-        game.addCardToPlayer("threeCards", new RegularCard(7, Color.RED));
-        connector.addCardToPlayer("threeCards", new Fantastic());
-        game.addCardToPlayer("threeCards", new Fantastic());
-        connector.addCardToPlayer("threeCards", new Fantastic());
-        game.addCardToPlayer("threeCards", new Fantastic());
+        return hasAll;
+    }
 
+    public static Player threeCards() {
+        Player threeCards = new TestHelpingBot("threeCards", new int[]{8,4,8,5,1});
+        threeCards.addCard(new RegularCard(1, Color.BLUE));
+        threeCards.addCard(new RegularCard(7, Color.GREEN));
+        threeCards.addCard(new Fantastic());
+        return threeCards;
+    }
 
-        connector.addCardToPlayer("fiveCards",new RegularCard(2,Color.GREEN));
-        game.addCardToPlayer("fiveCards",new RegularCard(2,Color.GREEN));
-        connector.addCardToPlayer("fiveCards",new TROUBLEMAKER(Color.GREEN));
-        game.addCardToPlayer("fiveCards",new TROUBLEMAKER(Color.GREEN));
-        connector.addCardToPlayer("fiveCards",new Fantastic());
-        game.addCardToPlayer("fiveCards",new Fantastic());
-        connector.addCardToPlayer("fiveCards",new RegularCard(7, Color.BLUE));
-        game.addCardToPlayer("fiveCards",new RegularCard(7, Color.BLUE));
-        connector.addCardToPlayer("fiveCards",new RegularCard(5, Color.PURPLE));
-        game.addCardToPlayer("fiveCards",new RegularCard(5, Color.PURPLE));
+    public static Player fiveCards() {
+        Player fiveCards = new TestHelpingBot("fiveCards", new int[]{14,3,8,12});
+        fiveCards.addCard(new RegularCard(1, Color.BLUE));
+        fiveCards.addCard(new RegularCard(1, Color.BLUE));
+        fiveCards.addCard(new RegularCard(1, Color.BLUE));
+        fiveCards.addCard(new RegularCard(1, Color.BLUE));
+        fiveCards.addCard(new RegularCard(7, Color.GREEN));
+        return fiveCards;
+    }
 
-        connector.addCardToPlayer("tenCards", new FuckYou());
-        game.addCardToPlayer("tenCards", new FuckYou());
-        connector.addCardToPlayer("tenCards", new RegularCard(1, Color.GREEN));
-        game.addCardToPlayer("tenCards", new RegularCard(1, Color.GREEN));
-        connector.addCardToPlayer("tenCards", new RegularCard(2, Color.GREEN));
-        game.addCardToPlayer("tenCards", new RegularCard(2, Color.GREEN));
-        connector.addCardToPlayer("tenCards", new RegularCard(3, Color.GREEN));
-        game.addCardToPlayer("tenCards", new RegularCard(3, Color.GREEN));
-        connector.addCardToPlayer("tenCards", new RegularCard(4, Color.GREEN));
-        game.addCardToPlayer("tenCards", new RegularCard(4, Color.GREEN));
-        connector.addCardToPlayer("tenCards", new RegularCard(4, Color.RED));
-        game.addCardToPlayer("tenCards", new RegularCard(4, Color.RED));
-        connector.addCardToPlayer("tenCards", new NiceTry());
-        game.addCardToPlayer("tenCards", new NiceTry());
-        connector.addCardToPlayer("tenCards", new Fantastic());
-        game.addCardToPlayer("tenCards", new Fantastic());
-        connector.addCardToPlayer("tenCards", new FantasticFour());
-        game.addCardToPlayer("tenCards", new FantasticFour());
-        connector.addCardToPlayer("tenCards", new Exchange(Color.YELLOW));
-        game.addCardToPlayer("tenCards", new Exchange(Color.YELLOW));
+    public static Player tenCards () {
+        Player tenCards = new TestHelpingBot("tenCards", new int[]{7,5,64,4,1});
+        tenCards.addCard(new RegularCard(1, Color.GREEN));
+        tenCards.addCard(new RegularCard(1, Color.BLUE));
+        tenCards.addCard(new RegularCard(1, Color.YELLOW));
+        tenCards.addCard(new RegularCard(1, Color.BLUE));
+        tenCards.addCard(new RegularCard(7, Color.GREEN));
+        tenCards.addCard(new RegularCard(1, Color.PURPLE));
+        tenCards.addCard(new RegularCard(1, Color.BLUE));
+        tenCards.addCard(new RegularCard(1, Color.YELLOW));
+        tenCards.addCard(new RegularCard(1, Color.BLUE));
+        tenCards.addCard(new RegularCard(7, Color.GREEN));
+        return tenCards;
+    }
 
-        game.addCardOnPile(new RegularCard(5, Color.RED));
-        Map<String, Integer> cards = new HashMap<>();
-        cards.put("threeCards", 3);
-        cards.put("hasAll", CardDatabase.UNIQUE_CARDS);
-        cards.put("fiveCards", 5);
-        cards.put("tenCards", 10);
-        game.getGameState().setCards(cards);
-        connector.updateGamestate(game.getGameState());
-        return connector;
-    }*/
+    private static Map<String, Integer> getPlayerCardsMap() {
+        Map<String, Integer> cardsPerPlayer = new HashMap<>();
+        List<Player> players = testPlayers();
+        for (Player p : players) {
+            cardsPerPlayer.put(p.getName(), p.getCards().size());
+        }
+        return cardsPerPlayer;
+    }
+
+    public static GameState getRedFiveState() {
+        return new GameState(new RegularCard(5, Color.RED), getPlayerCardsMap());
+    }
+
+    public static GameState getGreenEightState() {
+        return new GameState(new RegularCard(8, Color.GREEN), getPlayerCardsMap());
+    }
+
+    public static GameState getNullState() {
+        Fantastic c = new Fantastic();
+        c.setFantasticwish(FantasticOptions.THREE);
+        return new GameState(c, getPlayerCardsMap());
+    }
+
+    public static GameState getZeroState() {
+        Fantastic c = new Fantastic();
+        c.setFantasticwish(FantasticOptions.BLUE);
+        return new GameState(c, getPlayerCardsMap());
+    }
+
 }

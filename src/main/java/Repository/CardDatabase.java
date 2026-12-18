@@ -15,7 +15,7 @@ import static Repository.FranticConfigs.ratio;
 public class CardDatabase {
     public static int UNIQUE_CARDS = getAllCardsOnce().size();
     public static List<Card> ALL_CARDS_ONCE_IMMUTABLE = Collections.unmodifiableList(getAllCardsOnce());
-
+    private static int lastnum = 2224;
     public static List<Card> getAllCards() {
         List<Card> allCards = new ArrayList<>();
         allCards.addAll(createRegularCards());
@@ -70,6 +70,18 @@ public class CardDatabase {
     public static List<Card> getShuffledCards() {
         List<Card> allCards = getAllCards();
         Collections.shuffle(allCards);
+        return allCards;
+    }
+
+    public static List<Card> getPseuorandomShuffle() {
+        List<Card> allCards = getAllCards();
+        for(int i = 0; i < allCards.size(); i++) {
+            int firstI = randomInt(allCards.size());
+            int secondI = randomInt(allCards.size());
+            Card hold = allCards.get(firstI);
+            allCards.set(firstI, allCards.get(secondI));
+            allCards.set(secondI, hold);
+        }
         return allCards;
     }
 
@@ -184,5 +196,13 @@ public class CardDatabase {
 //        return curses;
 //    }
 
+    private static int randomInt(int max) {
+        int seed = 7567;
+        lastnum = (seed * lastnum);
+        if (lastnum < 0) {
+            lastnum = lastnum * -1;
+        }
+        return lastnum % max;
+    }
 }
 

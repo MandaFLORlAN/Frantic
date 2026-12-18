@@ -21,6 +21,11 @@ public class Fantastic extends Card implements WishCard{
 
     public void executeFantasticWish(Player executor) {
         FantasticOptions wish = executor.fantasticWish();
+        setFantasticwish(wish);
+    }
+
+    public void setFantasticwish(FantasticOptions wish) {
+        //disconnected to make testing easyer
         switch (wish) {
             case ONE -> this.number = 1;
             case TWO -> this.number = 2;
@@ -39,7 +44,6 @@ public class Fantastic extends Card implements WishCard{
             case PURPLE -> this.color = Color.PURPLE;
         }
     }
-
     @Override
     public void reset() {
         this.color = null;

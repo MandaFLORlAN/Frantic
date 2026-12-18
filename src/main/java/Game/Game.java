@@ -13,7 +13,7 @@ import java.util.*;
 
 public class Game {
     private final List<Player> players;
-    private List<Card> pile;
+    protected List<Card> pile;
     private final List<Card> playedCards = new ArrayList<>();
     private List<Event> eventPile;
     private final List<Event> playedEvents = new ArrayList<>();
@@ -29,14 +29,12 @@ public class Game {
 
     //Basic game functions
     public List<Player> startGame() {
-        this.pile = CardDatabase.getShuffledCards();
-        this.eventPile = CardDatabase.getShuffledEvents();
         for (Player player : players) {
             for (int i = 0; i < startCards; i++) {
-                player.addCard(pile.removeFirst());
+                player.addCard(getNextCard());
             }
         }
-        this.lastPlayedCard = pile.removeFirst();
+        this.lastPlayedCard = getNextCard();
         this.playedCards.add(lastPlayedCard);
         this.currentPlayer = players.getFirst();
         updateGamestateToAll();
@@ -77,7 +75,7 @@ public class Game {
         return null;
     }
 
-    private Card getNextCard() {
+    protected Card getNextCard() {
         if (pile.isEmpty()) {
             this.pile = CardDatabase.getShuffledCards();
         }
